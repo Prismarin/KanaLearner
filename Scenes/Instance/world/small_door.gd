@@ -1,4 +1,4 @@
-extends AnimatedSprite2D
+class_name SmallDoor extends AnimatedSprite2D
 
 
 func open() -> void:

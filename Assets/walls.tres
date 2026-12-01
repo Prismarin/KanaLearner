@@ -50,6 +50,8 @@ texture = ExtResource("1_6t5y5")
 9:0/0 = 0
 10:0/0 = 0
 11:0/0 = 0
+7:3/0 = 0
+8:3/0 = 0
 
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_0ryyq")

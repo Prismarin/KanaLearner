@@ -2,11 +2,20 @@ class_name Level extends Node2D
 
 
 @onready var floor_map: TileMapLayer = $Floor
-@onready var enemy_block_map: TileMapLayer = $EnemyBlock
+@onready var enemy_block_map: TileMapLayer = $EnemyBlocks
+@onready var wall_map: TileMapLayer = $Walls
+
+const SMAAL_DOOR := preload("res://Scenes/Instance/world/small_door.tscn")
+
+var tilesize: int
 
 
 func _ready() -> void:
 	assert(floor_map.tile_set.tile_size.x == floor_map.tile_set.tile_size.y)
+	assert(wall_map.tile_set.tile_size.x == wall_map.tile_set.tile_size.y)
+	assert(floor_map.tile_set.tile_size.x == wall_map.tile_set.tile_size.x)
+	
+	tilesize = floor_map.tile_set.tile_size.x
 	
 	calculate_enemy_blocks()
 	
@@ -16,6 +25,19 @@ func _ready() -> void:
 		
 		var enemy: Enemy = node as Enemy
 		enemy.tree_exited.connect(calculate_enemy_blocks)
+	
+	spawn_doors()
+
+
+func spawn_doors() -> void:
+	var door_container: Node2D = $Doors
+	assert(door_container.get_child_count() == 0)
+	
+	for door_tile in wall_map.get_used_cells_by_id(0, Vector2i(9, 3), 0):
+		var small_door: SmallDoor = SMAAL_DOOR.instantiate()
+		small_door.position = cell_to_glpos(door_tile)
+		small_door.scale = floor_map.scale
+		door_container.add_child(small_door)
 
 
 # use with global positions
@@ -31,8 +53,11 @@ func is_cell_blocked(cell: Vector2i) -> bool:
 	return enemy_block_map.get_cell_source_id(cell) != -1
 
 
+func cell_to_glpos(cell: Vector2i) -> Vector2:
+	return floor_map.to_global(floor_map.map_to_local(cell))
+
+
 func center_pos_to_tilemap(glob_pos: Vector2) -> Vector2:
-	var tilesize := floor_map.tile_set.tile_size.x
 	return Vector2((floor(glob_pos.x / tilesize) * tilesize) + tilesize / 2.0,
 				   (floor(glob_pos.y / tilesize) * tilesize) + tilesize / 2.0)
 
