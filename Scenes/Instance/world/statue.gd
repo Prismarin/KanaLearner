@@ -39,11 +39,32 @@ enum BOTTOM {
 ## when all enemies monitored are dead, then the doors open
 @export var enemies: Array[Enemy] = []
 
+var number_enemies: int
+
 
 func _ready() -> void:
+	for door in doors:
+		assert(door is SmallDoor)
+	
+	# so dumm, ruft die setter auf
+	top = top
+	bottom = bottom
+	
 	for enemy in enemies:
 		enemy.tree_exited.connect(on_enemy_died)
+	
+	number_enemies = enemies.size()
 
 
 func on_enemy_died() -> void:
-	pass
+	number_enemies -= 1
+	if number_enemies <= 0:
+		$Top.play()
+		$Bottom.play()
+		open_doors()
+
+
+func open_doors() -> void:
+	for door in doors:
+		if door is SmallDoor:
+			door.open()

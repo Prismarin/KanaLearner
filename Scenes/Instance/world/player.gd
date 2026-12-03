@@ -15,8 +15,6 @@ func _ready() -> void:
 	await level.ready
 	assert(level.is_in_group("LevelRoot"))
 	
-	# center player
-	global_position = level.center_pos_to_tilemap(global_position)
 	
 	# check if start tile is floor
 	assert(level.is_cell_floor(level.pos_to_cell(global_position)))
@@ -44,13 +42,16 @@ func move() -> void:
 		return # no movement
 	
 	var next_pos := level.pos_to_cell(global_position) + input
+	
+	# is next pos open door
+	if level.is_open_door(next_pos):
+		next_pos = level.get_next_floor_tile_north(next_pos)
+	
 	# check base collision
 	if not level.is_cell_floor(next_pos):
 		return
 	
-	position += Vector2(input) * level.get_tilesize()
-	
-	# TODO door logic
+	global_position = level.center_pos_to_tilemap(next_pos * level.get_tilesize())
 	
 	if level.is_cell_blocked(next_pos):
 		print("FIGHT!")

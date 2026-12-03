@@ -26,18 +26,40 @@ func _ready() -> void:
 		var enemy: Enemy = node as Enemy
 		enemy.tree_exited.connect(calculate_enemy_blocks)
 	
-	spawn_doors()
+	center_actors()
 
 
-func spawn_doors() -> void:
-	var door_container: Node2D = $Doors
-	assert(door_container.get_child_count() == 0)
+func center_actors() -> void:
+	# center player
+	$Player.global_position = center_pos_to_tilemap($Player.global_position)
 	
-	for door_tile in wall_map.get_used_cells_by_id(0, Vector2i(9, 3), 0):
-		var small_door: SmallDoor = SMAAL_DOOR.instantiate()
-		small_door.position = cell_to_glpos(door_tile)
-		small_door.scale = floor_map.scale
-		door_container.add_child(small_door)
+	# center statues
+	for node in $Statues.get_children():
+		if not node is Statue:
+			continue
+		
+		var statue: Statue = node as Statue
+		statue.global_position = center_pos_to_tilemap(statue.global_position)
+		var tilemap_pos = pos_to_cell(statue.global_position)
+		floor_map.erase_cell(tilemap_pos)
+	
+	# center doors
+	for node in $Doors.get_children():
+		if not node is SmallDoor:
+			continue
+		
+		var door: SmallDoor = node as SmallDoor
+		door.global_position = center_pos_to_tilemap(door.global_position)
+		var tilemap_pos = pos_to_cell(door.global_position)
+		floor_map.erase_cell(tilemap_pos)
+	
+	# center enemies
+	for node in $Enemies.get_children():
+		if not node is Enemy:
+			continue
+		
+		var enemy: Enemy = node as Enemy
+		enemy.global_position = center_pos_to_tilemap(enemy.global_position)
 
 
 # use with global positions
@@ -99,3 +121,22 @@ func get_close_enemy(glob_pos: Vector2) -> Enemy:
 			return enemy
 	
 	return null
+
+
+func is_open_door(cell: Vector2i) -> bool:
+	for door in $Doors.get_children():
+		if door is SmallDoor:
+			if pos_to_cell(door.global_position) == cell:
+				return door.is_open()
+	return false
+
+
+func get_next_floor_tile_north(cell: Vector2i) -> Vector2i:
+	for i in range(100):
+		cell.y -= 1
+		# print(floor_map.get_cell_source_id(cell))
+		# print(cell)
+		if floor_map.get_cell_source_id(cell) != -1:
+			return cell
+	assert(false, "No tile above door")
+	return Vector2i.ZERO

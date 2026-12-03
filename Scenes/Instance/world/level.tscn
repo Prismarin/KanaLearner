@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cau1475vl1reg" path="res://Assets/Graphics/tilemap_packed.png" id="4_cjwhn"]
 [ext_resource type="PackedScene" uid="uid://b1mbujo3oqe1c" path="res://Scenes/Instance/world/enemy.tscn" id="5_oht3e"]
 [ext_resource type="PackedScene" uid="uid://dcmhlc8hp0p8l" path="res://Scenes/Instance/world/statue.tscn" id="7_u8dv7"]
+[ext_resource type="PackedScene" uid="uid://dyxa44pfoq6nb" path="res://Scenes/Instance/world/small_door.tscn" id="7_xonw2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kxggw"]
 texture = ExtResource("4_cjwhn")
@@ -37,20 +38,30 @@ position = Vector2(21, 38)
 
 [node name="Enemy" parent="Enemies" unique_id=419408964 instance=ExtResource("5_oht3e")]
 position = Vector2(120, 136)
+hp = 1
 
 [node name="Enemy2" parent="Enemies" unique_id=1885418144 instance=ExtResource("5_oht3e")]
 position = Vector2(72, 120)
+hp = 1
 
 [node name="Enemy3" parent="Enemies" unique_id=925788067 instance=ExtResource("5_oht3e")]
 position = Vector2(35, 71)
-hp = 7
+hp = 1
 
 [node name="Doors" type="Node2D" parent="." unique_id=2121003713]
 
+[node name="SmallDoor" parent="Doors" unique_id=1617198230 instance=ExtResource("7_xonw2")]
+position = Vector2(152, 104)
+
+[node name="SmallDoor2" parent="Doors" unique_id=1970825 instance=ExtResource("7_xonw2")]
+position = Vector2(280, 120)
+
 [node name="Statues" type="Node2D" parent="." unique_id=79863303]
 
-[node name="Statue" parent="Statues" unique_id=130744586 instance=ExtResource("7_u8dv7")]
+[node name="Statue" parent="Statues" unique_id=130744586 node_paths=PackedStringArray("doors", "enemies") instance=ExtResource("7_u8dv7")]
 position = Vector2(104, 120)
+doors = [NodePath("../../Doors/SmallDoor"), NodePath("../../Doors/SmallDoor2")]
+enemies = [NodePath("../../Enemies/Enemy")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1899723529]
 position = Vector2(160, 90)

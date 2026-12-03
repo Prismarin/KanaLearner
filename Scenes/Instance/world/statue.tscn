@@ -28,7 +28,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s41al")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"spout",
 "speed": 5.0
 }, {
@@ -39,7 +39,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rkj8h")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"warden",
 "speed": 5.0
 }]
@@ -69,7 +69,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2h4nw")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"big",
 "speed": 5.0
 }, {
@@ -80,7 +80,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i2evc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"small",
 "speed": 5.0
 }]
@@ -95,4 +95,4 @@ animation = &"warden"
 
 [node name="Bottom" type="AnimatedSprite2D" parent="." unique_id=1799498205]
 sprite_frames = SubResource("SpriteFrames_wlfim")
-animation = &"big"
+animation = &"small"
